@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Generate a Quote — Quote Generator{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/generate.js') }}" defer></script>{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="eyebrow">A little perspective</p><h1>Find the words<br><em>for right now.</em></h1><p>Take a breath, then see what finds you.</p></section>
+<section class="quote-card" aria-live="polite" aria-label="Generated quote"><div class="quote-decoration" aria-hidden="true">“</div><div class="quote-content"><p class="quote-text" id="quote-text">Your next favorite thought is just a click away.</p><p class="quote-author" id="quote-author">— A thought waiting to be found</p></div><div class="card-bottom"><span class="quote-label"><span class="pulse-dot"></span> A thought for today</span><button class="copy-button" id="copy-button" type="button" disabled>▢ <span>Copy Quote</span></button></div></section>
+<div class="generate-actions"><button class="button button-primary generate-button" id="generate-button" type="button"><span class="button-icon">✳</span><span class="button-label">Generate New Quote</span></button></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+{% endblock %}

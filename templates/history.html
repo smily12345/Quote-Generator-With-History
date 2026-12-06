@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Quote History — Quote Generator{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}" defer></script>{% endblock %}
+{% block content %}
+<section class="history-page"><div class="history-heading"><div><p class="eyebrow">Saved along the way</p><h1>Your quote<br><em>collection.</em></h1><p class="page-description">A place for the words you wanted to hold on to.</p></div><button class="button button-danger-quiet" id="clear-button" type="button" hidden>Clear All History <span>⌫</span></button></div><div class="history-toolbar"><span class="history-count" id="history-count">Loading your saved thoughts…</span><a class="small-link" href="{{ url_for('generate_page') }}">Find another thought <span>↗</span></a></div><div class="history-list" id="history-list" aria-live="polite"><div class="empty-state"><span class="empty-mark">✳</span><p>Gathering your saved thoughts…</p></div></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p></section>
+{% endblock %}

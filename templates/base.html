@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5fc">
+  <title>{% block title %}Quote Generator{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/navigation.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <div class="site-background"></div>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Quote Generator home"><span class="brand-mark">q.</span><span>Quote Generator</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a>
+      <a href="{{ url_for('generate_page') }}" {% if active_page == 'generate' %}aria-current="page"{% endif %}>Generate Quote</a>
+      <a href="{{ url_for('history_page') }}" {% if active_page == 'history' %}aria-current="page"{% endif %}>Quote History</a>
+      <a href="{{ url_for('about_page') }}" {% if active_page == 'about' %}aria-current="page"{% endif %}>About</a>
+    </nav>
+  </div></header>
+  <main class="site-main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="{{ url_for('home') }}">Quote Generator <span>✳</span></a><p>A little inspiration for the moments that move you.</p><span class="footer-note">Made for your next bright idea.</span></div></footer>
+</body>
+</html>
